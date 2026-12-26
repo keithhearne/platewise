@@ -1,3 +1,4 @@
+import { announceLogged } from '../lib/quotes';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Camera, ImagePlus, Minus, Plus, Search, X, LoaderCircle, TriangleAlert } from 'lucide-react';
@@ -163,6 +164,7 @@ export default function Snap() {
   async function save() {
     if (!items.length) return;
     await db.meals.add({ date, time: date === today() ? nowTime() : '12:00', slot, photo, items, createdAt: Date.now() });
+    announceLogged();
     nav(date === today() ? '/' : `/day/${date}`);
   }
 

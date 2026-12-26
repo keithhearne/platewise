@@ -1,3 +1,4 @@
+import { announceLogged } from '../lib/quotes';
 import { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Check, ExternalLink, Leaf, Plus } from 'lucide-react';
@@ -85,6 +86,7 @@ export default function Ideas() {
   async function log(b: Built) {
     await db.meals.add({ date: d, time: nowTime(), slot, items: b.items, createdAt: Date.now() });
     setLogged(b.idea.id);
+    announceLogged();
   }
 
   return (

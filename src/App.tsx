@@ -3,6 +3,7 @@ import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-d
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from './lib/db';
 import { BottomNav } from './components/ui';
+import { QuotePopups } from './components/QuotePopups';
 import Today from './pages/Today';
 import Snap from './pages/Snap';
 import CalendarPage from './pages/Calendar';
@@ -34,6 +35,7 @@ function Shell() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes></Suspense>
       {!hideNav && profile && <BottomNav />}
+      <QuotePopups ready={!!profile && loc.pathname !== '/welcome'} />
     </>
   );
 }

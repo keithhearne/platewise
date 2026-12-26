@@ -5,11 +5,13 @@ import { today } from '../lib/dates';
 import ProfileForm from '../components/ProfileForm';
 import { Screen } from '../components/ui';
 import { fmt, NUTRIENT_INFO, RADAR_KEYS, bmr, tdee } from '../lib/nutrition';
+import { quotesEnabled, setQuotesEnabled } from '../lib/quotes';
 
 export default function ProfilePage() {
   const { profile, t } = useProfile();
   const [saved, setSaved] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
+  const [quotes, setQuotes] = useState(quotesEnabled);
   if (!profile || !t) return null;
 
   const download = async () => {
@@ -41,6 +43,16 @@ export default function ProfilePage() {
         setSaved('Saved'); setTimeout(() => setSaved(''), 2000);
       }} />
       <p role="status" className="m-0 h-5 text-sm font-bold">{saved}</p>
+      <section className="card flex flex-col gap-1 p-3">
+        <label className="flex items-center justify-between gap-3">
+          <span className="flex flex-col">
+            <span className="font-display text-lg">Quotes & food facts</span>
+            <span className="text-sm text-muted">A motivational quote once a day, and a fun food fact after you log a meal.</span>
+          </span>
+          <input type="checkbox" role="switch" checked={quotes} className="size-6 shrink-0 accent-[#1E1A36]"
+            onChange={(e) => { setQuotes(e.target.checked); setQuotesEnabled(e.target.checked); }} />
+        </label>
+      </section>
       <section className="card flex flex-col gap-2 p-3">
         <h2 className="m-0 font-display text-lg">Your data</h2>
         <p className="m-0 text-sm text-muted">Everything is stored in this browser only. Make a backup file now and then, and use it to move to a new phone.</p>
