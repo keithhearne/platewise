@@ -8,39 +8,39 @@
 @import "@fontsource/space-grotesk/500.css";
 @import "@fontsource/space-grotesk/700.css";
 
-/* Theme: Sunset citrus. Warm peach ground, plum cards, mango / orange / pink accents, ink outlines. */
+/* Theme: Evergreen. Pale sage ground, forest-green cards, lime / leaf / emerald accents, ink outlines. */
 @theme {
-  --color-ground: #FFF1E2;
-  --color-ink: #2E1530;
-  --color-night: #3A1C40;
-  --color-night-2: #4E2A56;
-  --color-night-line: #6A3E70;
-  --color-muted: #6B4560;
-  --color-soft: #E6C9D9;
-  --color-neon: #FFB238;
-  --color-violet: #FF5C8A;
-  --color-cyan: #FF8A3D;
-  --color-coral: #E84A5F;
-  --color-sun: #FFD36B;
-  --color-mint: #7FDDB0;
-  --color-sky: #8EC5FF;
-  --color-lilac: #FFE5D0;
+  --color-ground: #EEF6E6;
+  --color-ink: #12301F;
+  --color-night: #1D4A2A;
+  --color-night-2: #285E37;
+  --color-night-line: #3E7A4C;
+  --color-muted: #47664F;
+  --color-soft: #CDE5C6;
+  --color-neon: #C4F25A;
+  --color-violet: #15803D;
+  --color-cyan: #7CCB4A;
+  --color-coral: #D9534F;
+  --color-sun: #E3F59A;
+  --color-mint: #9EE3B6;
+  --color-sky: #BDE8D2;
+  --color-lilac: #DDEFD3;
   --font-sans: "DM Sans", system-ui, sans-serif;
   --font-display: "Bricolage Grotesque", "DM Sans", sans-serif;
   --font-num: "Space Grotesk", "DM Sans", sans-serif;
-  --shadow-comic: 4px 4px 0 #2E1530;
+  --shadow-comic: 4px 4px 0 #12301F;
 }
 
 @layer base {
   html, body { background: var(--color-ground); color: var(--color-ink); }
   body { margin: 0; font-family: var(--font-sans); -webkit-tap-highlight-color: transparent; }
   input, button, select, textarea { font: inherit; color: inherit; }
-  :focus-visible { outline: 3px solid #D6336C; outline-offset: 2px; }
+  :focus-visible { outline: 3px solid #0F8A45; outline-offset: 2px; }
   input[type="range"] { accent-color: var(--color-night); width: 100%; min-height: 32px; }
 }
 
 @utility card { background: #fff; border: 2px solid var(--color-ink); border-radius: 22px; }
-@utility night { background: var(--color-night); border: 2px solid var(--color-ink); border-radius: 24px; color: #FFF1E2; }
+@utility night { background: var(--color-night); border: 2px solid var(--color-ink); border-radius: 24px; color: #F2FAEC; }
 @utility btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: 0 1rem;
   border: 2px solid var(--color-ink); border-radius: 999px; font-weight: 700; background: #fff; cursor: pointer;

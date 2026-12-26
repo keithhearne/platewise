@@ -124,7 +124,7 @@ function EatOut({ picked }: { picked: NutrientKey[] }) {
           <button className="btn">Search</button>
         </form>
         <label className="flex items-center gap-2 text-sm font-semibold">
-          <input type="checkbox" checked={veg} onChange={(e) => setVeg(e.target.checked)} className="size-5 accent-[#3A1C40]" />
+          <input type="checkbox" checked={veg} onChange={(e) => setVeg(e.target.checked)} className="size-5 accent-[#1D4A2A]" />
           <Leaf size={16} aria-hidden />Show vegetarian options
         </label>
       </section>
@@ -180,7 +180,7 @@ export default function Targets() {
             const on = picked.includes(k); const low = g.gaps.includes(k);
             return (
               <button key={k} aria-pressed={on} onClick={() => toggle(k)}
-                className={`rounded-full border-2 px-2.5 py-1 text-[13px] font-bold ${on ? 'border-neon bg-neon text-ink' : low ? 'border-[#FF9E7A] text-[#FF9E7A]' : 'border-night-line text-soft'}`}>
+                className={`rounded-full border-2 px-2.5 py-1 text-[13px] font-bold ${on ? 'border-neon bg-neon text-ink' : low ? 'border-[#FFD166] text-[#FFD166]' : 'border-night-line text-soft'}`}>
                 {NUTRIENT_INFO[k].label}{g.days > 0 && ` ${Math.round(g.pct(k))}%`}
               </button>
             );

@@ -90,7 +90,7 @@ export default function Today() {
       </section>
 
       <div className="grid grid-cols-3 gap-2.5">
-        {([['Protein', 'protein', '#E0306A', '#FFE0EA'], ['Carbs', 'carbs', '#E8691C', '#FFE6D3'], ['Fat', 'fat', '#D99000', '#FFF0CC']] as const).map(([l, k, c, bg]) => (
+        {([['Protein', 'protein', '#15803D', '#D3F0DC'], ['Carbs', 'carbs', '#4FA82E', '#E2F4D3'], ['Fat', 'fat', '#8DB52A', '#F0F7CC']] as const).map(([l, k, c, bg]) => (
           <div key={k} className="card flex flex-col gap-1 p-3">
             <span className="text-xs font-bold">{l}</span>
             <span className="num text-[22px] font-bold">{fmt(tot[k] ?? 0)}g</span>

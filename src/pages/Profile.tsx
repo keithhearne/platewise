@@ -51,7 +51,7 @@ export default function ProfilePage() {
             <span className="font-display text-lg">Quotes & food facts</span>
             <span className="text-sm text-muted">A motivational quote once a day, and a fun food fact after you log a meal.</span>
           </span>
-          <input type="checkbox" role="switch" checked={quotes} className="size-6 shrink-0 accent-[#3A1C40]"
+          <input type="checkbox" role="switch" checked={quotes} className="size-6 shrink-0 accent-[#1D4A2A]"
             onChange={(e) => { setQuotes(e.target.checked); setQuotesEnabled(e.target.checked); }} />
         </label>
         <label className="mt-2 flex items-center justify-between gap-3 border-t-2 border-dashed border-ink/20 pt-3">
@@ -59,7 +59,7 @@ export default function ProfilePage() {
             <span className="font-display text-lg">Brain boost facts</span>
             <span className="text-sm text-muted">Evidence-rated facts about supplements for focus and memory: a bell on Today and an occasional pop-up.</span>
           </span>
-          <input type="checkbox" role="switch" checked={brain} className="size-6 shrink-0 accent-[#3A1C40]"
+          <input type="checkbox" role="switch" checked={brain} className="size-6 shrink-0 accent-[#1D4A2A]"
             onChange={(e) => { setBrain(e.target.checked); setBrainEnabled(e.target.checked); }} />
         </label>
       </section>

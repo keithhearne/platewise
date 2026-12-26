@@ -125,7 +125,7 @@ export default function Ideas() {
       <div className="flex items-center justify-between gap-2">
         <span className="text-sm font-semibold text-muted">{focus === 'foryou' && gaps.length ? `Calories left + low on ${gaps.slice(0, 3).map((k) => NUTRIENT_INFO[k].label.toLowerCase()).join(', ')}` : hint}</span>
         <label className="flex shrink-0 items-center gap-1.5 text-sm font-bold">
-          <input type="checkbox" checked={veg} onChange={(e) => setVeg(e.target.checked)} className="size-5 accent-[#3A1C40]" /><Leaf size={16} aria-hidden />Veggie
+          <input type="checkbox" checked={veg} onChange={(e) => setVeg(e.target.checked)} className="size-5 accent-[#1D4A2A]" /><Leaf size={16} aria-hidden />Veggie
         </label>
       </div>
 

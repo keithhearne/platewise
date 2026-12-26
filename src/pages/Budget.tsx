@@ -88,8 +88,8 @@ export default function Budget() {
             <button className="flex size-10 items-center justify-center rounded-full border-2 border-night-line text-soft" aria-label="One more person" onClick={() => set({ people: Math.min(6, s.people + 1) })}><Plus size={16} aria-hidden /></button>
           </div>
         </div>
-        <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" checked={s.veg} onChange={(e) => set({ veg: e.target.checked })} className="size-5 accent-[#FFB238]" /><Leaf size={16} aria-hidden />Vegetarian</label>
-        <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" checked={s.basics} onChange={(e) => set({ basics: e.target.checked })} className="size-5 accent-[#FFB238]" />I already have oil, oats, rice &amp; pasta</label>
+        <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" checked={s.veg} onChange={(e) => set({ veg: e.target.checked })} className="size-5 accent-[#C4F25A]" /><Leaf size={16} aria-hidden />Vegetarian</label>
+        <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" checked={s.basics} onChange={(e) => set({ basics: e.target.checked })} className="size-5 accent-[#C4F25A]" />I already have oil, oats, rice &amp; pasta</label>
       </section>
 
       {!plan ? <p className="card m-0 p-3 text-sm">Planning your week…</p> : (
@@ -172,7 +172,7 @@ export default function Budget() {
                       const done = ticks.includes(l.g.id);
                       return (
                         <label key={l.g.id} className="flex min-h-11 items-center gap-2.5 border-t-2 border-dashed border-ink/15 py-1 first-of-type:border-t-0">
-                          <input type="checkbox" checked={done} className="size-5 shrink-0 accent-[#3A1C40]"
+                          <input type="checkbox" checked={done} className="size-5 shrink-0 accent-[#1D4A2A]"
                             onChange={() => setTicks((x) => done ? x.filter((id) => id !== l.g.id) : [...x, l.g.id])} />
                           <span className={`flex grow flex-col ${done ? 'text-muted line-through' : ''}`}>
                             <span className="text-sm font-semibold">{l.g.name}</span>
