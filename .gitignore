@@ -1,0 +1,8 @@
+node_modules
+dist
+data-raw
+public/ort
+*.local
+.DS_Store
+public/models/Xenova/mobileclip_s0/onnx
+.claude/

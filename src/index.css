@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/600.css";
+@import "@fontsource/dm-sans/700.css";
+@import "@fontsource/bricolage-grotesque/700.css";
+@import "@fontsource/bricolage-grotesque/800.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
+
+/* Design D: light comic ground with ink outlines, neon charts on deep-ink cards. */
+@theme {
+  --color-ground: #E9E6F5;
+  --color-ink: #1B1530;
+  --color-night: #1E1A36;
+  --color-night-2: #332D52;
+  --color-night-line: #4A4370;
+  --color-muted: #4B4566;
+  --color-soft: #B9B4D6;
+  --color-neon: #C8F031;
+  --color-violet: #A78BFA;
+  --color-cyan: #22D3EE;
+  --color-coral: #FF7A59;
+  --color-sun: #FFD84D;
+  --color-mint: #7BE0B5;
+  --color-sky: #8EC5FF;
+  --color-lilac: #F1EEFF;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "DM Sans", sans-serif;
+  --font-num: "Space Grotesk", "DM Sans", sans-serif;
+  --shadow-comic: 4px 4px 0 #1B1530;
+}
+
+@layer base {
+  html, body { background: var(--color-ground); color: var(--color-ink); }
+  body { margin: 0; font-family: var(--font-sans); -webkit-tap-highlight-color: transparent; }
+  input, button, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid #7C5CF0; outline-offset: 2px; }
+  input[type="range"] { accent-color: var(--color-night); width: 100%; min-height: 32px; }
+}
+
+@utility card { background: #fff; border: 2px solid var(--color-ink); border-radius: 22px; }
+@utility night { background: var(--color-night); border: 2px solid var(--color-ink); border-radius: 24px; color: #F2F1FA; }
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: 0 1rem;
+  border: 2px solid var(--color-ink); border-radius: 999px; font-weight: 700; background: #fff; cursor: pointer;
+}
+@utility btn-dark { background: var(--color-night); color: var(--color-neon); box-shadow: var(--shadow-comic); }
+@utility num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
