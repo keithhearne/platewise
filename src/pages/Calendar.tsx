@@ -38,7 +38,7 @@ export default function CalendarPage() {
   const diff = (dayTot.kcal ?? 0) - budget;
 
   const style: Record<string, string> = {
-    ok: 'bg-mint border-2 border-ink', over: 'bg-coral border-2 border-ink', low: 'bg-sun border-2 border-ink', none: 'bg-lilac border-[1.5px] border-dashed border-[#B9B0DE] text-muted',
+    ok: 'bg-mint border-2 border-ink', over: 'bg-coral border-2 border-ink', low: 'bg-sun border-2 border-ink', none: 'bg-lilac border-[1.5px] border-dashed border-[#E3B9A4] text-muted',
   };
 
   return (
@@ -73,7 +73,7 @@ export default function CalendarPage() {
         <div className="flex items-end justify-between">
           <div className="flex flex-col">
             <span className="text-xs text-soft">{fmtLong(selected)}</span>
-            <span className={`num text-[40px] leading-none font-bold tracking-tight ${diff > budget * 0.05 ? 'text-[#FF9B80]' : 'text-neon'}`}>{fmt(dayTot.kcal ?? 0)}</span>
+            <span className={`num text-[40px] leading-none font-bold tracking-tight ${diff > budget * 0.05 ? 'text-[#FF8FA0]' : 'text-neon'}`}>{fmt(dayTot.kcal ?? 0)}</span>
           </div>
           <span className="text-[13px] text-soft">kcal · {dayMeals.length ? (diff > 0 ? `${fmt(diff)} over` : `${fmt(-diff)} under`) : 'nothing logged'}</span>
         </div>

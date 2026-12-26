@@ -49,7 +49,7 @@ export default function ProfilePage() {
             <span className="font-display text-lg">Quotes & food facts</span>
             <span className="text-sm text-muted">A motivational quote once a day, and a fun food fact after you log a meal.</span>
           </span>
-          <input type="checkbox" role="switch" checked={quotes} className="size-6 shrink-0 accent-[#1E1A36]"
+          <input type="checkbox" role="switch" checked={quotes} className="size-6 shrink-0 accent-[#3A1C40]"
             onChange={(e) => { setQuotes(e.target.checked); setQuotesEnabled(e.target.checked); }} />
         </label>
       </section>

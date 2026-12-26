@@ -91,17 +91,17 @@ export default function Insights() {
         <div className="h-[240px]" role="img" aria-label={`Radar chart: ${radar.map((r) => `${r.name} ${r.pct}%`).join(', ')}`}>
           <ResponsiveContainer>
             <RadarChart data={radar} outerRadius="72%">
-              <PolarGrid stroke="#4A4370" />
+              <PolarGrid stroke="#6A3E70" />
               <PolarAngleAxis dataKey="name" tick={({ x, y, payload, textAnchor, index }) => (
-                <text x={x} y={y} textAnchor={textAnchor} fontSize={12} fontWeight={radar[index].pct < 70 ? 700 : 500} fill={radar[index].pct < 70 ? '#FFB86B' : '#F2F1FA'}>{payload.value}</text>
+                <text x={x} y={y} textAnchor={textAnchor} fontSize={12} fontWeight={radar[index].pct < 70 ? 700 : 500} fill={radar[index].pct < 70 ? '#FF9E7A' : '#FFF1E2'}>{payload.value}</text>
               )} />
               <PolarRadiusAxis domain={[0, 120]} tick={false} axisLine={false} />
-              <Radar dataKey={() => 100} stroke="#C8F031" strokeDasharray="4 4" fill="none" isAnimationActive={false} />
-              <Radar dataKey="pct" stroke="#A78BFA" strokeWidth={2} fill="#A78BFA" fillOpacity={0.35} isAnimationActive={false} />
+              <Radar dataKey={() => 100} stroke="#FFB238" strokeDasharray="4 4" fill="none" isAnimationActive={false} />
+              <Radar dataKey="pct" stroke="#FF5C8A" strokeWidth={2} fill="#FF5C8A" fillOpacity={0.35} isAnimationActive={false} />
             </RadarChart>
           </ResponsiveContainer>
         </div>
-        <span className="text-xs text-soft">Dashed ring = 100% of your daily target. Orange labels are under 70%.</span>
+        <span className="text-xs text-soft">Dashed ring = 100% of your daily target. Bold peach labels are under 70%.</span>
       </section>
 
       {tips.length > 0 && (
@@ -130,7 +130,7 @@ export default function Insights() {
           <span className="text-xs text-soft">Weight</span>
           <span className="num text-2xl font-bold">{fmt(current)}<span className="text-[13px] text-soft"> kg</span></span>
           <div className="h-12" aria-hidden>
-            <ResponsiveContainer><LineChart data={wData}><YAxis hide domain={['dataMin - 0.5', 'dataMax + 0.5']} /><Line dataKey="kg" stroke="#C8F031" strokeWidth={2.5} dot={false} isAnimationActive={false} /></LineChart></ResponsiveContainer>
+            <ResponsiveContainer><LineChart data={wData}><YAxis hide domain={['dataMin - 0.5', 'dataMax + 0.5']} /><Line dataKey="kg" stroke="#FFB238" strokeWidth={2.5} dot={false} isAnimationActive={false} /></LineChart></ResponsiveContainer>
           </div>
           <span className="text-xs font-bold text-neon">{current - start <= 0 ? '−' : '+'}{fmt(Math.abs(current - start))} kg since start</span>
         </section>
@@ -160,15 +160,15 @@ export default function Insights() {
             <BarChart data={bars} margin={{ top: 4, right: 0, left: 0, bottom: 0 }}>
               <XAxis dataKey="day" tickLine={false} axisLine={false} fontSize={11} interval={range === 7 ? 0 : 4} />
               <YAxis hide domain={[0, (max: number) => Math.max(max, t.kcal * 1.2)]} />
-              <Tooltip cursor={{ fill: '#F1EEFF' }} formatter={(v) => [`${v} kcal`, '']} />
-              <ReferenceLine y={t.kcal} stroke="#1B1530" strokeDasharray="5 4" strokeOpacity={0.5} />
-              <Bar dataKey="kcal" stroke="#1B1530" strokeWidth={2} radius={[6, 6, 2, 2]} isAnimationActive={false}>
-                {bars.map((b, i) => <Cell key={i} fill={b.kcal > t.kcal ? '#FF7A59' : b.isToday ? '#D6D1EA' : '#8EC5FF'} />)}
+              <Tooltip cursor={{ fill: '#FFE5D0' }} formatter={(v) => [`${v} kcal`, '']} />
+              <ReferenceLine y={t.kcal} stroke="#2E1530" strokeDasharray="5 4" strokeOpacity={0.5} />
+              <Bar dataKey="kcal" stroke="#2E1530" strokeWidth={2} radius={[6, 6, 2, 2]} isAnimationActive={false}>
+                {bars.map((b, i) => <Cell key={i} fill={b.kcal > t.kcal ? '#E84A5F' : b.isToday ? '#F3D9C8' : '#FFB238'} />)}
               </Bar>
             </BarChart>
           </ResponsiveContainer>
         </div>
-        <span className="text-xs text-muted">Blue = within goal, orange = over, grey = today so far.</span>
+        <span className="text-xs text-muted">Mango = within goal, red = over, pale = today so far.</span>
       </section>
 
       <section className="card flex flex-col gap-1.5 p-3.5">
