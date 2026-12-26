@@ -9,6 +9,7 @@ import { addDays, fmtLong, today } from '../lib/dates';
 import { useObjectUrl } from '../lib/useObjectUrl';
 import type { Meal, Slot } from '../lib/types';
 import { guessSlot } from '../lib/mealIdeas';
+import { BrainBell } from '../components/BrainBoost';
 import { Legend, MacroBar, Pill, Screen } from '../components/ui';
 
 const SLOTS: Slot[] = ['breakfast', 'lunch', 'snack', 'dinner'];
@@ -72,7 +73,7 @@ export default function Today() {
 
   return (
     <Screen title={isToday ? 'Today' : fmtLong(date)} sub={isToday ? fmtLong(date) : 'Day view'} back={isToday ? undefined : '/calendar'}
-      right={streak > 1 ? <Pill tone="sun">{streak}-day streak</Pill> : undefined}>
+      right={<span className="flex items-center gap-2">{streak > 1 && <Pill tone="sun">{streak}-day streak</Pill>}{isToday && <BrainBell />}</span>}>
       <section className="night flex flex-col gap-3 p-[18px] shadow-comic" aria-label="Calories">
         <div className="flex items-end justify-between">
           <div className="flex flex-col">

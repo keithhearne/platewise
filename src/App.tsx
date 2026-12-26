@@ -4,6 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from './lib/db';
 import { BottomNav } from './components/ui';
 import { QuotePopups } from './components/QuotePopups';
+import { BrainBoost } from './components/BrainBoost';
 import Today from './pages/Today';
 import Snap from './pages/Snap';
 import CalendarPage from './pages/Calendar';
@@ -36,6 +37,7 @@ function Shell() {
       </Routes></Suspense>
       {!hideNav && profile && <BottomNav />}
       <QuotePopups ready={!!profile && loc.pathname !== '/welcome'} />
+      <BrainBoost ready={!!profile && !['/welcome', '/snap'].includes(loc.pathname)} />
     </>
   );
 }

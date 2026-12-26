@@ -6,12 +6,14 @@ import ProfileForm from '../components/ProfileForm';
 import { Screen } from '../components/ui';
 import { fmt, NUTRIENT_INFO, RADAR_KEYS, bmr, tdee } from '../lib/nutrition';
 import { quotesEnabled, setQuotesEnabled } from '../lib/quotes';
+import { brainEnabled, setBrainEnabled } from '../lib/brainFacts';
 
 export default function ProfilePage() {
   const { profile, t } = useProfile();
   const [saved, setSaved] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
   const [quotes, setQuotes] = useState(quotesEnabled);
+  const [brain, setBrain] = useState(brainEnabled);
   if (!profile || !t) return null;
 
   const download = async () => {
@@ -51,6 +53,14 @@ export default function ProfilePage() {
           </span>
           <input type="checkbox" role="switch" checked={quotes} className="size-6 shrink-0 accent-[#3A1C40]"
             onChange={(e) => { setQuotes(e.target.checked); setQuotesEnabled(e.target.checked); }} />
+        </label>
+        <label className="mt-2 flex items-center justify-between gap-3 border-t-2 border-dashed border-ink/20 pt-3">
+          <span className="flex flex-col">
+            <span className="font-display text-lg">Brain boost facts</span>
+            <span className="text-sm text-muted">Evidence-rated facts about supplements for focus and memory: a bell on Today and an occasional pop-up.</span>
+          </span>
+          <input type="checkbox" role="switch" checked={brain} className="size-6 shrink-0 accent-[#3A1C40]"
+            onChange={(e) => { setBrain(e.target.checked); setBrainEnabled(e.target.checked); }} />
         </label>
       </section>
       <section className="card flex flex-col gap-2 p-3">
