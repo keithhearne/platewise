@@ -1,7 +1,7 @@
 import { announceLogged } from '../lib/quotes';
 import { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Check, ExternalLink, Leaf, Plus } from 'lucide-react';
+import { Check, ChevronRight, ExternalLink, Leaf, PiggyBank, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { db } from '../lib/db';
 import { useProfile } from '../lib/useProfile';
@@ -103,6 +103,12 @@ export default function Ideas() {
           ))}
         </div>
       </section>
+
+      <Link to="/budget" className="card flex items-center gap-3 bg-mint p-3 no-underline">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-night text-neon"><PiggyBank size={20} aria-hidden /></span>
+        <span className="flex grow flex-col"><span className="font-display text-base font-bold">On a budget?</span><span className="text-[13px] font-semibold">Plan a cheap week of meals with a shopping list</span></span>
+        <ChevronRight size={20} aria-hidden />
+      </Link>
 
       <div className="-mx-[18px] flex gap-1.5 overflow-x-auto px-[18px] pb-1" role="group" aria-label="What to focus on">
         {FOCUSES.map((f) => (

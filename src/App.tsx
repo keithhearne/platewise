@@ -14,6 +14,7 @@ import Onboarding from './pages/Onboarding';
 const Insights = lazy(() => import('./pages/Insights'));
 const Targets = lazy(() => import('./pages/Targets'));
 const Ideas = lazy(() => import('./pages/Ideas'));
+const Budget = lazy(() => import('./pages/Budget'));
 
 function Shell() {
   const profile = useLiveQuery(() => db.profile.get('me'), [], null);
@@ -29,6 +30,7 @@ function Shell() {
         <Route path="/snap" element={<Snap />} />
         <Route path="/insights" element={<Insights />} />
         <Route path="/ideas" element={<Ideas />} />
+        <Route path="/budget" element={<Budget />} />
         <Route path="/targets" element={<Targets />} />
         <Route path="/calendar" element={<CalendarPage />} />
         <Route path="/profile" element={<ProfilePage />} />
